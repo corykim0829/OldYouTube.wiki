@@ -4,4 +4,3 @@
 
 # AppDelegate
 
-# CollectionView
