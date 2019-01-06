@@ -1,18 +1,41 @@
-# 목차
-* [AppDelegate](#appdelegate)
-* [Closure](#Closure)
-* [CollectionView](#collectionview)
-* [UIButton-addTarget](#UIButton-addTarget)
+### 목차
+
+- [AppDelegate](#appdelegate)
+- [Closure](#Closure)
+- [CollectionView](#collectionview)
+- [UIButton-addTarget](#UIButton-addTarget)
+
+------
+
+
+
+
 
 # AppDelegate
+
+
+
 # Closure
+
+
+
 # CollectionView
----
+
+
+
+------
+
+
+
 # UIButton-addTarget
 
-#### Pause-Play Button
+`UIView` 안에 있는 `UIButton`을 만들자
 
-`controlsContainerView` 안에 있는 Button을 만들자
+그리고 UIButton을 처리할 addTarget 함수 사용법.
+
+
+
+[예시]
 
 ```swift
 lazy var pausePlayButton: UIButton = {
@@ -21,41 +44,41 @@ lazy var pausePlayButton: UIButton = {
         button.setImage(image, for: .normal)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.tintColor = .white
-        button.isHidden = true
         
         button.addTarget(self, action: #selector(handlePause), for: .touchUpInside)
         return button
     }()
 ```
 
-어떤 View안에서 만들어질 요소들은 closure로 편하게 만들 수 있어서 좋다.
+어떤 View안에서 만들어질 요소들은 **closure**로 편하게 만들 수 있어서 좋다.
 
-- `constraint`사용 하니까 `translatesAutoresizingMaskIntoConstraints = false``
-- ``tintColor`로 색깔 설정(이미지니까)
-- 처음에는 나올 필요 없으니 `isHidden = true`
-- 버튼 클릭 처리하기 위한 `addTarget()`
+- `constraint`사용할 예정이므로  `translatesAutoresizingMaskIntoConstraints = false`
+- ``tintColor`로 색깔 설정(UIImage)
+- **버튼 클릭 처리**하기 위한 `addTarget()`
 - `addTarget()` 인자 self에 접근하기 위해서 lazy var로 변경
 
 
 
-```swift
- var player: AVPlayer?
-    
-    private func setupPlayerView() {
-        	...
-        }
-    }
+#### addTarget
+
+[Apple Document](https://developer.apple.com/documentation/uikit/uicontrol/1618259-addtarget)
+
+```
+button.addTarget(self, action: #selector(handlePause), for: .touchUpInside)
 ```
 
-이제 player를 다른 함수에서도 접근할 수 있게 밖에서 선언해준다.
+target에 들어가는 것은 the object whose action method is called. 라고 명시되어있다.
+
+handlePause를 가지고 있는 class는 self로 접근가능
+
+action에 있는 selector는 호출 할 메소드를 식별한다. #selector('method name')
+
+for:에는 대부분  `.touchUpInside` 를 사용한다.
 
 
 
 ```swift
-var isPlaying = false
-
-@objc func handlePause() {
-        
+@objc func handlePause() {        
         if isPlaying {
             player?.pause()
             pausePlayButton.setImage(UIImage(named: "play"), for: .normal)
@@ -68,10 +91,8 @@ var isPlaying = false
     }
 ```
 
-handlePause에서는 pause, play를 한 곳에서 처리하게 되는데 이것을 판단하기 위한 flag 변수인 `isPlaying` 을 선언
+action에서 호출할 메소드는 @objc를 해줘야한다.
 
-`isPlaying = !isPlaying`
 
-재밌는 표현이다.
 
----
+- Swift 4.2에서는 다른 방법을 사용할 수도 있다.
