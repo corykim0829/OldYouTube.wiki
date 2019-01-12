@@ -5,6 +5,9 @@
 - [CollectionView](#collectionview)
 - [UIButton-addTarget](#UIButton-addTarget)
 - [AVPlayer](#AVPlayer)
+  - [UISlider](###UISlider)
+
+
 
 ------
 
@@ -99,5 +102,8 @@ action에서 호출할 메소드는 @objc를 해줘야한다.
 
 # AVPlayer
 참고 링크 : https://wnstkdyu.github.io/2018/05/03/avfoundationprogrammingguide/#Working-with-Metadata
+
+### UISlider
+![](https://t1.daumcdn.net/cfile/tistory/990BE94F5C3A267A02)
 
 -----
