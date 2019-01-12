@@ -4,6 +4,7 @@
 - [Closure](#Closure)
 - [CollectionView](#collectionview)
 - [UIButton-addTarget](#UIButton-addTarget)
+- [AVPlayer](#AVPlayer)
 
 ------
 
@@ -94,5 +95,9 @@ for:에는 대부분  `.touchUpInside` 를 사용한다.
 action에서 호출할 메소드는 @objc를 해줘야한다.
 
 
+------
 
-- Swift 4.2에서는 다른 방법을 사용할 수도 있다.
+# AVPlayer
+참고 링크 : https://wnstkdyu.github.io/2018/05/03/avfoundationprogrammingguide/#Working-with-Metadata
+
+-----
