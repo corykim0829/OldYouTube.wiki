@@ -2,7 +2,7 @@
 
 - [AppDelegate](#appdelegate)
 - [Closure](#Closure)
-- [CollectionView](#collectionview)
+- [UICollectionView](#UIcollectionview)
 - [UIButton-addTarget](#UIButton-addTarget)
 - [AVPlayer](#AVPlayer)
   - [UISlider](###UISlider)
@@ -23,7 +23,11 @@
 
 
 
-# CollectionView
+# UICollectionView
+
+Document : https://developer.apple.com/documentation/uikit/uicollectionview
+
+
 
 
 
